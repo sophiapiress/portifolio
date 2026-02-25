@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <link rel="icon" type="image/png" href="pag.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sophia Pires — Portfólio</title>
+  <meta name="description" content="Portfólio de Sophia Pires — Product Designer & UI/UX Designer. Projetos, serviços, experiência e contato." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0620;
+      --bg2:#0f0830;
+      --card:#120a35;
+      --card2:#170c44;
+      --stroke: rgba(255,255,255,.10);
+      --text:#f4f2ff;
+      --muted: rgba(244,242,255,.70);
+      --muted2: rgba(244,242,255,.55);
+      --brand:#8b5cf6;
+      --brand2:#a78bfa;
+      --brand3:#c4b5fd;
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 24px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 20% 0%, rgba(139,92,246,.35), transparent 60%),
+        radial-gradient(900px 450px at 80% 10%, rgba(167,139,250,.28), transparent 55%),
+        radial-gradient(800px 500px at 60% 80%, rgba(196,181,253,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(var(--max), calc(100% - 44px)); margin:0 auto; }
+    .section{ padding: 74px 0; }
+    .section.tight{ padding: 54px 0; }
+
+    /* top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,6,32,.72);
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.15) 35%, transparent 55%),
+                  linear-gradient(135deg, rgba(139,92,246,1), rgba(167,139,250,1));
+      box-shadow: 0 10px 30px rgba(139,92,246,.35);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.20);
+    }
+    .logo span{ font-weight:900; }
+    .navlinks{
+      display:flex; gap:18px; align-items:center;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .navlinks a{ padding:10px 10px; border-radius:12px; }
+    .navlinks a:hover{ background: rgba(255,255,255,.06); color:var(--text); }
+
+    .navcta{ display:flex; gap:10px; align-items:center; }
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight:700;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      transition:.2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .btn.primary{
+      border-color: rgba(139,92,246,.45);
+      background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(167,139,250,.95));
+      box-shadow: 0 18px 45px rgba(139,92,246,.25);
+    }
+    .btn.primary:hover{ filter:saturate(1.05); }
+    .icon{ width:18px; height:18px; display:inline-block; }
+
+    /* hero */
+    .hero{ padding: 64px 0 34px; position:relative; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 34px;
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+      margin-bottom: 14px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 5px rgba(139,92,246,.20);
+    }
+    h1{
+      margin:0;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -1.2px;
+    }
+    .gradient{
+      background: linear-gradient(135deg, #fff, var(--brand3));
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle{
+      margin:14px 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+    .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+    .social{
+      display:flex; gap:10px; align-items:center;
+      margin-top: 18px;
+      color: var(--muted);
+    }
+    .chip{
+      width:40px; height:40px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      transition:.2s ease;
+      font-weight:900;
+    }
+    .chip:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); color:var(--text); }
+
+    .hero-card{
+      position:relative;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.16);
+      background:
+        radial-gradient(800px 500px at 20% 10%, rgba(139,92,246,.35), transparent 55%),
+        rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .portrait{
+      border-radius: 22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      aspect-ratio: 4/5;
+      display:grid;
+      place-items:center;
+    }
+    .portrait .ph{
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,.18), transparent 50%),
+        linear-gradient(135deg, rgba(139,92,246,.55), rgba(167,139,250,.35)),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55));
+      display:grid; place-items:center;
+      font-weight:800;
+      color: rgba(255,255,255,.85);
+      letter-spacing:.5px;
+    }
+    .hero-card .tagline{
+      margin-top: 14px;
+      color: var(--muted);
+      font-weight:700;
+      font-size: 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .pill{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      font-weight:800;
+      color: var(--text);
+      white-space:nowrap;
+      font-size: 13px;
+    }
+
+    /* stats */
+    .stats{ padding: 18px 0 0; }
+    .stats-row{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 16px;
+      min-height: 92px;
+    }
+    .stat strong{ display:block; font-size: 24px; letter-spacing:-.6px; }
+    .stat span{ color: var(--muted); font-weight:700; font-size: 13px; }
+
+    /* headings */
+    .hgroup{ text-align:center; margin-bottom: 22px; }
+    .hgroup h2{ margin:0; font-size: 30px; letter-spacing:-.8px; }
+    .hgroup p{
+      margin: 10px auto 0;
+      color: var(--muted);
+      max-width: 76ch;
+      line-height:1.6;
+    }
+
+    /* panels / cards */
+    .panel{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,.25);
+    }
+
+    /* about */
+    .about{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      padding: 18px;
+      display:grid;
+      grid-template-columns: 70fr; /* aumentado horizontalmente: coluna esquerda maior */
+      gap: 16px;
+      align-items:start;
+    }
+    .about p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    .about .mini{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .tagrow{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    /* services accordion */
+    .acc-item{ border-top:1px solid rgba(255,255,255,.10); }
+    .acc-item:first-child{ border-top:none; }
+    .acc-btn{
+      width:100%;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding: 18px 18px;
+      background: transparent;
+      border:none;
+      color: var(--text);
+      cursor:pointer;
+      text-align:left;
+    }
+    .acc-left{ display:flex; gap:14px; align-items:flex-start; }
+    .acc-num{
+      width:34px; height:34px; border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      font-weight:900; color: var(--brand3);
+      flex:0 0 auto;
+    }
+    .acc-title{ font-weight:900; }
+    .acc-desc{ color: var(--muted); font-weight:600; font-size: 13px; margin-top: 4px; line-height:1.5; }
+    .chev{
+      width:40px; height:40px; border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      transition:.2s ease;
+      flex:0 0 auto;
+    }
+    .acc-body{ max-height:0; overflow:hidden; transition: max-height .25s ease; }
+    .acc-inner{
+      padding: 0 18px 18px 66px;
+      color: var(--muted);
+      line-height:1.7;
+      font-weight:600;
+      font-size:14px;
+    }
+    .acc-item.active .chev{ transform: rotate(90deg); background: rgba(139,92,246,.16); border-color: rgba(139,92,246,.35); }
+
+    /* works */
+    .tabs{
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+      margin: 16px 0 22px;
+    }
+    .tab{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-weight:800;
+      font-size: 13px;
+      cursor:pointer;
+    }
+    .tab.active{
+      color: var(--text);
+      border-color: rgba(139,92,246,.45);
+      background: rgba(139,92,246,.18);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .work{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      position:relative;
+      min-height: 240px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .thumb{
+      height: 180px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.12), transparent 55%),
+        linear-gradient(135deg, rgba(139,92,246,.42), rgba(167,139,250,.20)),
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.55));
+    }
+    .workinfo{
+      padding: 14px 14px 16px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .workinfo h3{ margin:0; font-size: 16px; letter-spacing:-.2px; }
+    .workinfo p{ margin:6px 0 0; color: var(--muted); font-weight:600; font-size: 13px; line-height:1.5; }
+    .arrow{
+      width:42px; height:42px; border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      transition:.2s ease;
+    }
+    .work:hover .arrow{ transform: translateY(-1px); background: rgba(139,92,246,.16); border-color: rgba(139,92,246,.35); }
+
+    /* experience & education */
+    .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items:start; }
+    .col h3{ margin: 0 0 12px; font-size: 18px; letter-spacing:-.3px; }
+    .listcard{ display:flex; flex-direction:column; gap: 12px; }
+    .item{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 14px;
+    }
+    .item .meta{ color: var(--brand3); font-weight:900; font-size: 12px; }
+    .item .role{ margin-top: 6px; font-weight:900; }
+    .item .place{ margin-top: 4px; color: var(--muted); font-weight:600; font-size: 13px; }
+
+    /* skills */
+    .skills{ display:grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .skill{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 14px;
+      text-align:center;
+    }
+    .skill .name{ font-weight:900; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .bar{
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      overflow:hidden;
+      margin-top: 10px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bar > span{
+      display:block;
+      height:100%;
+      width: 60%;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+    }
+    .pct{ margin-top: 8px; font-weight:900; font-size: 12px; color: var(--brand3); }
+
+    /* blog */
+    .blogs{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .blog{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .blog .cover{ height: 150px; background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.12), transparent 55%),
+        linear-gradient(135deg, rgba(139,92,246,.42), rgba(167,139,250,.20)),
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.55));
+    }
+    .blog .body{ padding: 14px; }
+    .blog h4{ margin:0; font-size: 15px; letter-spacing:-.2px; }
+    .blog p{ margin:8px 0 0; color: var(--muted); font-weight:600; font-size: 13px; line-height:1.6; }
+
+    /* contact */
+    .contact{ display:grid; grid-template-columns: 1.2fr .8fr; gap: 16px; align-items:start; }
+    form{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .fields{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field{ display:flex; flex-direction:column; gap:8px; }
+    label{ font-weight:800; font-size: 12px; color: var(--muted); }
+    input, textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font-weight:700;
+    }
+    textarea{ min-height: 120px; resize: vertical; grid-column: 1 / -1; }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(139,92,246,.55);
+      box-shadow: 0 0 0 4px rgba(139,92,246,.18);
+    }
+
+    /* estilo específico para o select de Serviço em 'Vamos trabalhar juntas' */
+    #service{
+      background: linear-gradient(135deg, rgba(139,92,246,.12), rgba(167,139,250,.08));
+      border-color: rgba(139,92,246,.35);
+      color: var(--text);
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 40px; /* espaço para o caret */
+    }
+
+    /* estilos das opções dentro do select (muda a cor da seleção no dropdown) */
+    #service option{
+      background-color: white;
+      color: #111;
+    }
+    #service option:hover{
+      background-color: rgba(139,92,246,.12);
+      color: var(--text);
+    }
+    #service option:checked{
+      background-color: rgba(139,92,246,.95);
+      color: #ffffff;
+    }
+
+    .contact-card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .contact-row{
+      display:flex; gap:12px; align-items:flex-start;
+      padding: 12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .bubble{
+      width:44px; height:44px; border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(139,92,246,.14);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      font-weight:900;
+    }
+    .contact-row strong{ display:block; }
+    .contact-row span{ display:block; color: var(--muted); font-weight:600; font-size: 13px; margin-top: 4px; }
+
+/* ===== IDIOMAS & DIFERENCIAIS ===== */
+.extras-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items:stretch;
+}
+
+.extra-card{
+  border-radius: var(--radius2);
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 18px 55px rgba(0,0,0,.25);
+  padding: 18px;
+}
+
+.extra-head{
+  display:flex;
+  gap: 12px;
+  align-items:flex-start;
+}
+
+.extra-icon{
+  width:44px; height:44px;
+  border-radius: 18px;
+  display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(139,92,246,.14);
+  font-size:18px;
+  flex:0 0 auto;
+}
+
+.extra-card h3{
+  margin:0;
+  font-size:18px;
+  letter-spacing:-.3px;
+}
+
+.extra-sub{
+  margin:6px 0 0;
+  color: var(--muted);
+  font-weight:600;
+  font-size: 13px;
+  line-height:1.5;
+}
+
+/* idiomas */
+.lang-list{
+  margin-top: 14px;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+}
+
+.lang-item{
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 12px;
+}
+
+.lang-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom: 10px;
+}
+
+.lang-top strong{
+  font-weight:900;
+}
+
+.lang-level{
+  color: var(--brand3);
+  font-weight:900;
+  font-size: 12px;
+  border:1px solid rgba(139,92,246,.35);
+  background: rgba(139,92,246,.12);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* diferenciais */
+.badges{
+  margin-top: 14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap: 10px;
+}
+
+.badge{
+  padding: 9px 12px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.07);
+  font-weight:800;
+  font-size: 13px;
+}
+
+.extra-mini{
+  margin-top: 14px;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+}
+
+.mini-row{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding: 12px;
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+
+.mini-dot{
+  width:10px; height:10px;
+  border-radius:999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  box-shadow: 0 0 0 5px rgba(139,92,246,.18);
+  margin-top: 6px;
+  flex:0 0 auto;
+}
+
+.mini-row strong{
+  display:block;
+  font-weight:900;
+}
+
+.mini-row span{
+  display:block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight:600;
+  font-size: 13px;
+  line-height:1.5;
+}
+
+@media (max-width: 980px){
+  .extras-grid{ grid-template-columns: 1fr; }
+}
+
+    /* footer */
+    footer{
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 26px 0;
+      color: var(--muted);
+      text-align:center;
+    }
+
+    .divider{ height:1px; background: rgba(255,255,255,.10); margin: 22px 0; }
+    .hide{ display:none !important; }
+
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .stats-row{ grid-template-columns: repeat(2, 1fr); }
+      .grid{ grid-template-columns: 1fr; }
+      .two-col{ grid-template-columns: 1fr; }
+      .skills{ grid-template-columns: repeat(3, 1fr); }
+      .blogs{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      .fields{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+      .about{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="Voltar ao topo">
+          <div class="logo"><span>S</span></div>
+          <div>Sophia<span style="color:var(--brand3)">Pires</span></div>
+        </a>
+
+        <nav class="navlinks" aria-label="Navegação principal">
+          <a href="#about">Sobre</a>
+          <a href="#services">Serviços</a>
+          <a href="#works">Projetos</a>
+          <a href="#career">Carreira</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contato</a>
+        </nav>
+
+        <div class="navcta">
+          <a class="btn" href="#works" title="Ver projetos">
+            <span class="icon">↗</span> Ver projetos
+          </a>
+          <a class="btn primary" href="#contact" title="Falar comigo">
+            <span class="icon">✦</span> Vamos conversar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker"><span class="dot"></span> Product Designer • UI/UX • Ribeirão Preto (SP)</div>
+          <h1>
+            Eu sou <span class="gradient">Sophia Pires</span><br/>
+            Product Designer + UI/UX Designer
+          </h1>
+          <p class="subtitle">
+Desenho experiências digitais end-to-end, conectando estratégia de produto, necessidades do usuário e objetivos de negócio. Atuo da definição do problema e estruturação de fluxos até a criação de interfaces consistentes, prototipação no Figma e handoff organizado, garantindo qualidade e escalabilidade na entrega.          </p>
+
+          <div class="hero-actions">
+            <!-- Se quiser que "Baixar CV" baixe um PDF, coloque um arquivo cv.pdf na mesma pasta e troque href="cv.pdf" -->
+            <a class="btn primary" href="#contact">Baixar CV</a>
+            <a class="btn" href="#works">Ver projetos</a>
+          </div>
+
+          <div class="social" aria-label="Redes sociais">
+  <a class="chip" href="https://www.linkedin.com/in/sophia-pires-1a85491b3/" aria-label="LinkedIn" target="_blank" rel="noopener">
+    <!-- LinkedIn -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.67H9.3V9h3.41v1.56h.05c.48-.9 1.66-1.86 3.41-1.86 3.65 0 4.32 2.4 4.32 5.52v6.23ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.23 0Z"/>
+    </svg>
+  </a>
+
+  <a class="chip" href="https://www.instagram.com/_zsophiaz/" aria-label="Instagram" target="_blank" rel="noopener">
+    <!-- Instagram -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M12 7.35A4.65 4.65 0 1 0 12 16.65 4.65 4.65 0 0 0 12 7.35Zm0 7.67A3.02 3.02 0 1 1 12 9a3.02 3.02 0 0 1 0 6.02Zm5.92-7.86a1.09 1.09 0 1 1-1.09-1.09 1.09 1.09 0 0 1 1.09 1.09ZM12 2.16c2.67 0 2.99.01 4.04.06 1.05.05 1.77.21 2.4.45a4.8 4.8 0 0 1 1.74 1.13 4.8 4.8 0 0 1 1.13 1.74c.24.63.4 1.35.45 2.4.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.05 1.05-.21 1.77-.45 2.4a4.86 4.86 0 0 1-2.87 2.87c-.63.24-1.35.4-2.4.45-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-1.05-.05-1.77-.21-2.4-.45a4.86 4.86 0 0 1-2.87-2.87c-.24-.63-.4-1.35-.45-2.4C2.17 14.99 2.16 14.67 2.16 12s.01-2.99.06-4.04c.05-1.05.21-1.77.45-2.4A4.8 4.8 0 0 1 3.8 3.4a4.8 4.8 0 0 1 1.74-1.13c.63-.24 1.35-.4 2.4-.45C9.01 2.17 9.33 2.16 12 2.16Zm0-2.16C9.28 0 8.94.01 7.88.06 6.82.11 5.88.28 5.06.6A7.02 7.02 0 0 0 2.5 2.5 7.02 7.02 0 0 0 .6 5.06c-.32.82-.49 1.76-.54 2.82C.01 8.94 0 9.28 0 12s.01 3.06.06 4.12c.05 1.06.22 2 .54 2.82A7.02 7.02 0 0 0 2.5 21.5a7.02 7.02 0 0 0 2.56 1.9c.82.32 1.76.49 2.82.54C8.94 23.99 9.28 24 12 24s3.06-.01 4.12-.06c1.06-.05 2-.22 2.82-.54a7.18 7.18 0 0 0 4.46-4.46c.32-.82.49-1.76.54-2.82.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.06-.22-2-.54-2.82A7.02 7.02 0 0 0 21.5 2.5 7.02 7.02 0 0 0 18.94.6c-.82-.32-1.76-.49-2.82-.54C15.06.01 14.72 0 12 0Z"/>
+    </svg>
+  </a>
+
+  <a class="chip"
+     href="https://wa.me/5516994284114?text=Ol%C3%A1%2C%20gostaria%20de%20entrar%20em%20contato%20para%20um%20or%C3%A7amento!"
+     aria-label="WhatsApp" target="_blank" rel="noopener">
+    <!-- WhatsApp -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M20.52 3.48A11.91 11.91 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.6 5.93L0 24l6.38-1.67a11.82 11.82 0 0 0 5.66 1.44h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.43ZM12.05 21.83h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.87 9.87 0 0 1-1.52-5.3C2.11 6.38 6.58 1.9 12.04 1.9c2.64 0 5.12 1.03 6.98 2.89a9.8 9.8 0 0 1 2.9 6.97c0 5.46-4.47 9.97-9.87 10.07Zm5.75-7.37c-.31-.16-1.86-.92-2.15-1.02-.29-.11-.51-.16-.73.16-.21.31-.84 1.02-1.03 1.23-.19.21-.38.24-.7.08-.31-.16-1.33-.49-2.53-1.56-.93-.83-1.56-1.86-1.75-2.17-.18-.31-.02-.48.14-.64.14-.14.31-.38.46-.57.16-.19.21-.31.31-.52.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.62-.52-.53-.73-.54h-.62c-.21 0-.57.08-.86.4-.29.31-1.13 1.1-1.13 2.69 0 1.59 1.16 3.13 1.32 3.35.16.21 2.29 3.49 5.54 4.89.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.09 1.86-.76 2.12-1.49.26-.73.26-1.35.18-1.49-.07-.14-.29-.23-.6-.4Z"/>
+    </svg>
+  </a>
+</div>
+          <!-- STATS (ajustados como você pediu) -->
+          <div class="stats">
+            <div class="stats-row">
+              <div class="stat"><strong>1+</strong><span>Ano em Product Design</span></div>
+              <div class="stat"><strong>1+</strong><span>Ano em UI/UX</span></div>
+              <div class="stat"><strong>16+</strong><span>Projetos entregues</span></div>
+              <div class="stat"><strong>11+</strong><span>Fluxos estruturados</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Cartão do perfil">
+          <div class="portrait">
+        
+             <img src="IMAGEM.png" alt="Sophia Pires" style="width:100%;height:100%;object-fit:cover;">
+          
+            <div class="ph">SUA FOTO AQUI</div>
+          </div>
+          <div class="tagline">
+            <span>Foco em clareza, consistência e resultado</span>
+            <span class="pill">Open to work</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section tight">
+  <div class="container">
+    <div class="hgroup">
+      <h2>Sobre mim</h2>
+      <p>Um resumo direto do que eu faço e como eu trabalho.</p>
+    </div>
+
+    <div class="about">
+      <!-- UM ÚNICO QUADRADO (panel) COM TUDO DENTRO -->
+      <div class="panel" style="padding:18px">
+        <p>
+          Sou <strong>Product Designer e UI/UX Designer</strong>, com atuação focada na construção e evolução de produtos digitais orientados a resultado. </p>
+          <br>
+          <p>Transformo problemas de negócio e necessidades do usuário em soluções claras, funcionais e escaláveis. Trabalho desde a descoberta e definição de fluxos até prototipação e refinamento visual, sempre garantindo consistência com o design system e alinhamento com produto e tecnologia.
+        Foco em decisões orientadas por dados, visão sistêmica e experiência centrada no usuário como pilares para gerar impacto real no produto.  </p>
+
+        <div class="divider"></div>
+
+        <p>
+         Atuar na <b>evolução de produtos digitais</b>, contribuindo com pensamento estratégico, qualidade de experiência e consistência visual, agregando valor tanto para o usuário quanto para os indicadores de negócio.
+        </p>
+<br>
+        <p>
+          Busco continuar aprofundando minha maturidade em produto, ampliando minha capacidade de gerar soluções que equilibrem usabilidade, viabilidade técnica e estratégia.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- TAGS DENTRO DO MESMO QUADRADO -->
+        <div class="tagrow">
+          <span class="pill">Product Thinking</span>
+          <span class="pill">UX Strategy</span>
+          <span class="pill">UI Systems</span>
+          <span class="pill">Figma</span>
+          <span class="pill">Prototipação</span>
+          <span class="pill">Handoff</span>
+          <span class="pill">Product Design</span>
+          <span class="pill">Design System</span>
+          <span class="pill">Data Driven Design</span>
+          <span class="pill">Experience Design</span>
+          <span class="pill">Business Impact</span>
+          <span class="pill">Systems Thinking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- SERVICES -->
+  <section id="services" class="section tight">
+    <div class="container">
+      <div class="hgroup">
+        <h2>Construção de Produtos Digitais</h2>
+        <p>Do discovery ao UI final — com consistência, usabilidade e documentação para entrega.</p>
+      </div>
+
+      <div class="panel" role="list">
+        <div class="acc-item active" role="listitem">
+          <button class="acc-btn" type="button" aria-expanded="true">
+            <div class="acc-left">
+              <div class="acc-num">01</div>
+              <div>
+                <div class="acc-title">Descobertas</div>
+                <div class="acc-desc">Entendimento do problema, contexto e métricas.</div>
+              </div>
+            </div>
+            <div class="chev">›</div>
+          </button>
+          <div class="acc-body" style="max-height: 220px;">
+            <div class="acc-inner">
+              Inicio com pesquisa e entendimento aprofundado do contexto.
+              Conduzo pesquisas qualitativas e quantitativas, entrevistas com usuários, análise de comportamento, benchmark e avaliação de métricas existentes.
+    
+            Mapeio dores, necessidades e oportunidades, estruturando hipóteses alinhadas aos objetivos de negócio.
+              O foco é garantir que a solução seja baseada em evidências, e não apenas em suposições.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <div class="acc-left">
+              <div class="acc-num">02</div>
+              <div>
+                <div class="acc-title">Definição & Estratégia</div>
+                <div class="acc-desc">Hipóteses, fluxos e direcionamento da solução.</div>
+              </div>
+            </div>
+            <div class="chev">›</div>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              A partir dos insights da descoberta, consolido aprendizados e estruturo hipóteses priorizadas com base em impacto e viabilidade.
+
+Desenvolvo arquitetura da informação, jornadas e fluxos, garantindo clareza estrutural e coerência entre objetivos de negócio e experiência do usuário.
+
+Defino escopo, critérios de sucesso e indicadores que orientarão a validação da solução.
+Essa etapa assegura que o design seja guiado por estratégia e não apenas por execução visual.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <div class="acc-left">
+              <div class="acc-num">03</div>
+              <div>
+                <div class="acc-title">Design & Validação</div>
+                <div class="acc-desc">Wireframes, protótipos e testes.</div>
+              </div>
+            </div>
+            <div class="chev">›</div>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              Traduzo a estratégia em soluções tangíveis por meio de wireframes e protótipos interativos, sempre alinhados ao design system e às diretrizes do produto.
+
+Aplico princípios de usabilidade, hierarquia visual e consistência de interface para reduzir fricções e otimizar a experiência.
+
+Conduzo testes de usabilidade, validações com usuários e análises de feedback, iterando a solução de forma orientada por dados antes da implementação final.
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item" role="listitem">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <div class="acc-left">
+              <div class="acc-num">04</div>
+              <div>
+                <div class="acc-title">Entrega & Evolução</div>
+                <div class="acc-desc">Handoff, acompanhamento e melhoria contínua.</div>
+              </div>
+            </div>
+            <div class="chev">›</div>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              Realizo handoff estruturado com documentação funcional detalhada, incluindo estados, regras de negócio, comportamentos e especificações técnicas.
+
+Acompanho a implementação junto ao time de tecnologia para garantir fidelidade ao conceito e qualidade na execução.
+
+Após o lançamento, monitoro métricas e desempenho da solução, propondo melhorias contínuas para evolução do produto.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="section">
+    <div class="container">
+      <div class="hgroup">
+        <h2>Meus Projetos</h2>
+        <p>3 cases principais para visualizarem meu processo de design e desenvolvimento.</p>
+      </div>
+
+          <div class="tabs" role="tablist" aria-label="Filtro de projetos">
+            <button class="tab active" data-filter="all" role="tab">All</button>
+            <button class="tab" data-filter="designsystem" role="tab">Design System</button>
+            <button class="tab" data-filter="ecommerce" role="tab">E-commerce</button>
+            <button class="tab" data-filter="app" role="tab">App</button>
+            <button class="tab" data-filter="desktop" role="tab">Desktop</button>
+          </div>
+
+      <div class="grid" id="workGrid">
+        <a class="work" href="ds.html" data-cat="designsystem">
+          <div class="thumb" style="background-image: url('dssss.png'); background-size: cover; background-position: center;"></div>
+          <div class="workinfo">
+            <div>
+              <h3>Design System</h3>
+              <p>Tokens, componentes e guidelines para escala.</p>
+            </div>
+            <div class="arrow">↗</div>
+          </div>
+        </a>
+          
+        <a class="work" href="ecom.html" data-cat="ecommerce">
+          <div class="thumb" style="background-image: url('ecom.png'); background-size: cover; background-position: center;"></div>
+          <div class="workinfo">
+            <div>
+              <h3>E-commerce — App + Desktop</h3>
+              <p>Fluxos, UI e consistência entre plataformas.</p>
+            </div>
+            <div class="arrow">↗</div>
+          </div>
+        </a>
+
+   <a class="work" href="login.html" data-cat="app">
+          <div class="thumb" style="background-image: url('telas.png'); background-size: cover; background-position: center;"></div>
+          <div class="workinfo">
+            <div>
+              <h3>Tela de Login — App</h3>
+              <p>UI clean, estados e validações.</p>
+            </div>
+            <div class="arrow">↗</div>
+          </div>
+        </a>
+
+   
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / EDUCATION -->
+  <section id="career" class="section tight">
+    <div class="container">
+      <div class="two-col">
+        <div class="col">
+          <h3>Experiência</h3>
+          <div class="listcard">
+            <div class="item">
+              <div class="meta">Mar 2025 — Atual</div>
+              <div class="role">UI/UX Designer e Product Designer</div>
+              <div class="place">BIG2be</div>
+            </div>
+            <div class="item">
+              <div class="meta">Fev 2024 — Out 2024</div>
+              <div class="role">Analista de Service Desk</div>
+              <div class="place">Universidade de Ribeirão Preto (UNAERP)</div>
+            </div>
+            <div class="item">
+              <div class="meta">Out 2023 — Fev 2024</div>
+              <div class="role">Técnico de Informática</div>
+              <div class="place">Universidade de Ribeirão Preto (UNAERP)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <h3>Educação</h3>
+          <div class="listcard">
+            <div class="item">
+              <div class="meta">Em andamento</div>
+              <div class="role">Engenharia de Software</div>
+              <div class="place">UNAERP — Ribeirão Preto (SP)</div>
+            </div>
+            <div class="item">
+              <div class="meta">Curso</div>
+              <div class="role">UI/UX Design — Udemy</div>
+              <div class="place">Formação complementar</div>
+            </div>
+            <div class="item">
+              <div class="meta">Curso</div>
+              <div class="role">Product Design — Udemy</div>
+              <div class="place">Formação complementar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="hgroup">
+        <h2>Skills</h2>
+        <p>Meus conhecimentos e ferramentas em nivel real.</p>
+      </div>
+
+      <div class="skills">
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Fg</div>
+          <div class="bar"><span style="width:92%"></span></div>
+          <div class="pct">92%</div>
+          <div class="name">Figma</div>
+        </div>
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Ux</div>
+          <div class="bar"><span style="width:84%"></span></div>
+          <div class="pct">84%</div>
+          <div class="name">UX Flows</div>
+        </div>
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Ui</div>
+          <div class="bar"><span style="width:88%"></span></div>
+          <div class="pct">88%</div>
+          <div class="name">UI Design</div>
+        </div>
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Ds</div>
+          <div class="bar"><span style="width:80%"></span></div>
+          <div class="pct">80%</div>
+          <div class="name">Design System</div>
+        </div>
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Pr</div>
+          <div class="bar"><span style="width:78%"></span></div>
+          <div class="pct">78%</div>
+          <div class="name">Prototipação</div>
+        </div>
+        <div class="skill">
+          <div class="chip" style="margin:0 auto">Hd</div>
+          <div class="bar"><span style="width:76%"></span></div>
+          <div class="pct">76%</div>
+          <div class="name">Handoff</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG (opcional, pode remover se não quiser) -->
+  <!-- ===== SKILLS (opcional, pode remover se não quiser) ===== -->
+<section id="extras" class="section">
+  <div class="container">
+    <div class="hgroup">
+      <h2>Idiomas & Diferenciais</h2>
+      <p>O que eu trago além do design: comunicação, visão técnica e execução.</p>
+    </div>
+
+  <div class="extras-grid">
+      <!-- Idiomas -->
+      <div class="extra-card">
+        <div class="extra-head">
+          <div class="extra-icon" aria-hidden="true">
+            <!-- Globe (Idiomas) -->
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="currentColor" d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm7.93 9h-3.24a15.7 15.7 0 0 0-1.14-5.02A8.02 8.02 0 0 1 19.93 11ZM12 4c.92 0 2.12 1.52 2.85 5H9.15C9.88 5.52 11.08 4 12 4ZM4.07 13h3.24c.2 1.78.64 3.52 1.34 5.02A8.02 8.02 0 0 1 4.07 13Zm3.24-2H4.07a8.02 8.02 0 0 1 4.58-5.02A15.7 15.7 0 0 0 7.31 11Zm1.86 0h5.66c.06.66.09 1.33.09 2s-.03 1.34-.09 2H9.17A18.8 18.8 0 0 1 9.08 13c0-.67.03-1.34.09-2Zm2.83 9c-.92 0-2.12-1.52-2.85-5h5.7c-.73 3.48-1.93 5-2.85 5Zm3.35-1.98c.7-1.5 1.14-3.24 1.34-5.02h3.24a8.02 8.02 0 0 1-4.58 5.02ZM16.92 13c.06-.66.08-1.33.08-2s-.02-1.34-.08-2h3.01a7.96 7.96 0 0 1 0 6h-3.01Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Idiomas</h3>
+            <p class="extra-sub">Nível real de comunicação no dia a dia.</p>
+          </div>
+        </div>
+
+        <div class="lang-list">
+          <div class="lang-item">
+            <div class="lang-top">
+              <strong>Português</strong>
+              <span class="lang-level">Nativo</span>
+            </div>
+            <div class="bar"><span style="width:100%"></span></div>
+          </div>
+
+          <div class="lang-item">
+            <div class="lang-top">
+              <strong>Inglês</strong>
+              <span class="lang-level">Intermediário</span>
+            </div>
+            <div class="bar"><span style="width:70%"></span></div>
+          </div>
+
+          <div class="lang-item">
+            <div class="lang-top">
+              <strong>Espanhol</strong>
+              <span class="lang-level">Básico</span>
+            </div>
+            <div class="bar"><span style="width:40%"></span></div>
+          </div>
+       
+
+          <div class="lang-item">
+            <div class="lang-top">
+              <strong>Italiano</strong>
+              <span class="lang-level">Básico</span>
+            </div>
+            <div class="bar"><span style="width:40%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diferenciais -->
+       <div class="extra-card">
+        <div class="extra-head">
+          <div class="extra-icon" aria-hidden="true">
+            <!-- Spark / Bolt -->
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="currentColor" d="M13 2 3 14h7l-1 8 12-14h-7l-1-6Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Diferenciais</h3>
+            <p class="extra-sub">O que acelera o produto e reduz atrito com dev.</p>
+          </div>
+        </div>
+
+
+
+        <div class="extra-mini">
+          <div class="mini-row">
+            <div class="mini-dot"></div>
+            <div>
+              <strong>Conhecimento em Front-end</strong>
+              <span>Compreensão de HTML, CSS e lógica de interface para criar soluções viáveis, estruturar componentes e antecipar limitações técnicas antes da implementação.</span>
+            </div>
+          </div>
+
+          <div class="mini-row">
+            <div class="mini-dot"></div>
+            <div>
+              <strong>Alinhamento rápido com dev</strong>
+              <span>Specs claras, estados e comportamento mapeados.</span>
+            </div>
+          </div>
+
+          <div class="mini-row">
+            <div class="mini-dot"></div>
+            <div>
+              <strong>Consistência e escala</strong>
+              <span>Componentização e regras para reduzir retrabalho.</span>
+            </div>
+          </div>
+
+          <div class="mini-row">
+            <div class="mini-dot"></div>
+            <div>
+              <strong>Decisão orientada a impacto</strong>
+              <span>Equilíbrio entre negócio, usuário e viabilidade.</span>
+            </div>
+          </div>
+        </div>
+            </div>
+          </div>
+
+  </div>
+</section>
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="hgroup">
+        <h2>Vamos trabalhar juntos?</h2>
+        <p>Me conte sobre seu projeto. Eu respondo com próximos passos e proposta de escopo.</p>
+      </div>
+
+      <div class="contact">
+        <form onsubmit="event.preventDefault(); alert('Mensagem enviada! (simulação)');">
+          <div class="fields">
+            <div class="field">
+              <label for="name">Seu nome</label>
+              <input id="name" name="name" placeholder="Ex: Empresa / Pessoa" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="voce@email.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Telefone</label>
+              <input id="phone" name="phone" placeholder="(xx) xxxxx-xxxx" />
+            </div>
+            <div class="field">
+              <label for="service">Serviço</label>
+              <select id="service" name="service">
+                <option>UI/UX Design</option>
+                <option>Product Design</option>
+                <option>Design System</option>
+                <option>Web / Landing Page</option>
+                <option>Handoff & Documentação</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="msg" placeholder="Objetivo, contexto, prazo e o que você precisa..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn primary" type="submit">Enviar mensagem</button>
+            <a class="btn" href="#works">Ver projetos</a>
+          </div>
+        </form>
+
+        <aside class="contact-card" aria-label="Informações de contato">
+          <div class="contact-row">
+            <div class="bubble">☎</div>
+            <div>
+              <strong>Telefone</strong>
+              <span>+55 16 99428-4114</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="bubble">✉</div>
+            <div>
+              <strong>Email</strong>
+              <span>sophiapires26@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="bubble">⌂</div>
+            <div>
+              <strong>Local</strong>
+              <span>Ribeirão Preto — SP</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="social" aria-label="Redes sociais">
+  <a class="chip" href="https://www.linkedin.com/in/sophia-pires-1a85491b3/" aria-label="LinkedIn" target="_blank" rel="noopener">
+    <!-- LinkedIn -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.67H9.3V9h3.41v1.56h.05c.48-.9 1.66-1.86 3.41-1.86 3.65 0 4.32 2.4 4.32 5.52v6.23ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.23 0Z"/>
+    </svg>
+  </a>
+
+  <a class="chip" href="https://www.instagram.com/_zsophiaz/" aria-label="Instagram" target="_blank" rel="noopener">
+    <!-- Instagram -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M12 7.35A4.65 4.65 0 1 0 12 16.65 4.65 4.65 0 0 0 12 7.35Zm0 7.67A3.02 3.02 0 1 1 12 9a3.02 3.02 0 0 1 0 6.02Zm5.92-7.86a1.09 1.09 0 1 1-1.09-1.09 1.09 1.09 0 0 1 1.09 1.09ZM12 2.16c2.67 0 2.99.01 4.04.06 1.05.05 1.77.21 2.4.45a4.8 4.8 0 0 1 1.74 1.13 4.8 4.8 0 0 1 1.13 1.74c.24.63.4 1.35.45 2.4.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.05 1.05-.21 1.77-.45 2.4a4.86 4.86 0 0 1-2.87 2.87c-.63.24-1.35.4-2.4.45-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-1.05-.05-1.77-.21-2.4-.45a4.86 4.86 0 0 1-2.87-2.87c-.24-.63-.4-1.35-.45-2.4C2.17 14.99 2.16 14.67 2.16 12s.01-2.99.06-4.04c.05-1.05.21-1.77.45-2.4A4.8 4.8 0 0 1 3.8 3.4a4.8 4.8 0 0 1 1.74-1.13c.63-.24 1.35-.4 2.4-.45C9.01 2.17 9.33 2.16 12 2.16Zm0-2.16C9.28 0 8.94.01 7.88.06 6.82.11 5.88.28 5.06.6A7.02 7.02 0 0 0 2.5 2.5 7.02 7.02 0 0 0 .6 5.06c-.32.82-.49 1.76-.54 2.82C.01 8.94 0 9.28 0 12s.01 3.06.06 4.12c.05 1.06.22 2 .54 2.82A7.02 7.02 0 0 0 2.5 21.5a7.02 7.02 0 0 0 2.56 1.9c.82.32 1.76.49 2.82.54C8.94 23.99 9.28 24 12 24s3.06-.01 4.12-.06c1.06-.05 2-.22 2.82-.54a7.18 7.18 0 0 0 4.46-4.46c.32-.82.49-1.76.54-2.82.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.06-.22-2-.54-2.82A7.02 7.02 0 0 0 21.5 2.5 7.02 7.02 0 0 0 18.94.6c-.82-.32-1.76-.49-2.82-.54C15.06.01 14.72 0 12 0Z"/>
+    </svg>
+  </a>
+
+  <a class="chip"
+     href="https://wa.me/5516994284114?text=Ol%C3%A1%2C%20gostaria%20de%20entrar%20em%20contato%20para%20um%20or%C3%A7amento!"
+     aria-label="WhatsApp" target="_blank" rel="noopener">
+    <!-- WhatsApp -->
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M20.52 3.48A11.91 11.91 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.6 5.93L0 24l6.38-1.67a11.82 11.82 0 0 0 5.66 1.44h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.43ZM12.05 21.83h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.87 9.87 0 0 1-1.52-5.3C2.11 6.38 6.58 1.9 12.04 1.9c2.64 0 5.12 1.03 6.98 2.89a9.8 9.8 0 0 1 2.9 6.97c0 5.46-4.47 9.97-9.87 10.07Zm5.75-7.37c-.31-.16-1.86-.92-2.15-1.02-.29-.11-.51-.16-.73.16-.21.31-.84 1.02-1.03 1.23-.19.21-.38.24-.7.08-.31-.16-1.33-.49-2.53-1.56-.93-.83-1.56-1.86-1.75-2.17-.18-.31-.02-.48.14-.64.14-.14.31-.38.46-.57.16-.19.21-.31.31-.52.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.62-.52-.53-.73-.54h-.62c-.21 0-.57.08-.86.4-.29.31-1.13 1.1-1.13 2.69 0 1.59 1.16 3.13 1.32 3.35.16.21 2.29 3.49 5.54 4.89.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.09 1.86-.76 2.12-1.49.26-.73.26-1.35.18-1.49-.07-.14-.29-.23-.6-.4Z"/>
+    </svg>
+  </a>
+</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sophia Pires • Portfólio
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // accordion
+    const accItems = document.querySelectorAll(".acc-item");
+    accItems.forEach((item) => {
+      const btn = item.querySelector(".acc-btn");
+      const body = item.querySelector(".acc-body");
+      btn.addEventListener("click", () => {
+        const isActive = item.classList.contains("active");
+
+        accItems.forEach(i => {
+          i.classList.remove("active");
+          i.querySelector(".acc-btn").setAttribute("aria-expanded", "false");
+          i.querySelector(".acc-body").style.maxHeight = "0px";
+        });
+
+        if (!isActive) {
+          item.classList.add("active");
+          btn.setAttribute("aria-expanded", "true");
+          body.style.maxHeight = body.scrollHeight + "px";
+        }
+      });
+    });
+
+    // tabs filter (works)
+    const tabs = document.querySelectorAll(".tab");
+    const works = document.querySelectorAll(".work");
+    tabs.forEach((t) => {
+      t.addEventListener("click", () => {
+        tabs.forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        const f = t.dataset.filter;
+
+        works.forEach(w => {
+          const cat = w.dataset.cat;
+          const ok =
+            (f === "all") ||
+            (cat === f) ||
+            (f === "app" && cat === "ecommerce") ||      // e-commerce envolve app também
+            (f === "desktop" && cat === "ecommerce");    // e-commerce envolve desktop também
+          w.classList.toggle("hide", !ok);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

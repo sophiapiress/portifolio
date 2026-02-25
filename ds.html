@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Design System — Sophia Pires</title>
+  <meta name="description" content="Case Design System — Sophia Pires." />
+
+  <link rel="icon" type="image/png" href="pag.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0620;
+      --bg2:#0f0830;
+      --stroke: rgba(255,255,255,.10);
+      --text:#f4f2ff;
+      --muted: rgba(244,242,255,.70);
+      --brand:#8b5cf6;
+      --brand2:#a78bfa;
+      --brand3:#c4b5fd;
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 24px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 20% 0%, rgba(139,92,246,.30), transparent 60%),
+        radial-gradient(900px 450px at 80% 10%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(800px 500px at 60% 80%, rgba(196,181,253,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(var(--max), calc(100% - 44px)); margin:0 auto; }
+    .section{ padding: 64px 0; }
+    .section.tight{ padding: 44px 0; }
+
+    /* topbar (mesmo estilo do site) */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,6,32,.72);
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0; gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.15) 35%, transparent 55%),
+                  linear-gradient(135deg, rgba(139,92,246,1), rgba(167,139,250,1));
+      box-shadow: 0 10px 30px rgba(139,92,246,.35);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.20);
+    }
+    .logo span{ font-weight:900; }
+    .navcta{ display:flex; gap:10px; align-items:center; }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight:700;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      transition:.2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .btn.primary{
+      border-color: rgba(139,92,246,.45);
+      background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(167,139,250,.95));
+      box-shadow: 0 18px 45px rgba(139,92,246,.25);
+    }
+
+    /* básicos */
+    h1{
+      margin:0;
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing:-1px;
+      line-height:1.08;
+    }
+    h2{
+      margin:0 0 10px;
+      font-size: 22px;
+      letter-spacing:-.4px;
+    }
+    .gradient{
+      background: linear-gradient(135deg, #fff, var(--brand3));
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color: transparent;
+    }
+    .muted{
+      color: var(--muted);
+      font-weight:600;
+      line-height:1.75;
+      font-size: 14.5px;
+      margin: 10px 0 0;
+    }
+
+    .panel{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .pad{ padding: 18px; }
+
+    .divider{ height:1px; background: rgba(255,255,255,.10); margin: 18px 0; }
+
+    /* bloco "Resumo abaixo" */
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      min-height: 96px;
+    }
+    .card strong{
+      display:block;
+      color: var(--brand3);
+      font-weight:900;
+      font-size: 12px;
+      letter-spacing:.2px;
+    }
+    .card span{
+      display:block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight:650;
+      line-height:1.6;
+      font-size: 13.5px;
+    }
+
+    /* seção final: imagem (quadrado) + texto ao lado */
+    .rows{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    /* inverte o layout em items pares (2, 4, ...): texto à esquerda, imagem à direita */
+    .row:nth-child(even){
+      grid-template-columns: 1fr 360px;
+    }
+    .row:nth-child(even) .textcard{
+      order: -1;
+    }
+    .row:nth-child(even) .imgbox{
+      order: 1;
+    }
+    .imgbox{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(135deg, rgba(139,92,246,.20), rgba(167,139,250,.08)),
+        rgba(255,255,255,.04);
+      overflow:hidden;
+      min-height: 220px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .imgbox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .imgbox .ph{
+      color: rgba(244,242,255,.75);
+      font-weight:800;
+      letter-spacing:.4px;
+      text-align:center;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    .textcard{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      padding: 16px;
+    }
+    .textcard h3{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:-.2px;
+    }
+    .textcard p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight:650;
+      line-height:1.7;
+      font-size: 13.5px;
+    }
+    .tagrow{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .pill{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      font-weight:800;
+      font-size: 13px;
+    }
+
+    footer{
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 26px 0;
+      color: var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width: 980px){
+      .two{ grid-template-columns: 1fr; }
+      .row{ grid-template-columns: 1fr; }
+      .imgbox{ min-height: 240px; }
+    }
+    /* ===== MODAL IMAGEM ===== */
+    .img-modal{
+      display:none;
+      position:fixed;
+      z-index:999;
+      inset:0;
+      background:rgba(0,0,0,.85);
+      backdrop-filter: blur(6px);
+      justify-content:center;
+      align-items:center;
+      padding: 22px;
+    }
+    .img-modal.active{ display:flex; }
+    .modal-content{
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,.6);
+      animation: zoomIn .2s ease;
+    }
+    .close-modal{
+      position:absolute;
+      top: 18px;
+      right: 22px;
+      font-size: 42px;
+      font-weight: 800;
+      color:#fff;
+      cursor:pointer;
+      line-height:1;
+      user-select:none;
+    }
+    @keyframes zoomIn{
+      from{ transform:scale(.92); opacity:0; }
+      to{ transform:scale(1); opacity:1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="teste.html" aria-label="Voltar para o site">
+          <div class="logo"><span>S</span></div>
+          <div>Sophia<span style="color:var(--brand3)">Pires</span></div>
+        </a>
+
+        <div class="navcta">
+          <a class="btn" href="teste.html">← Voltar</a>
+          <a class="btn primary" href="teste.html#contact">Falar comigo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1) RESUMO DESIGN SYSTEM -->
+  <section class="section tight">
+    <div class="container">
+      <h1>Design <span class="gradient">System </span></h1>
+      <p class="muted">
+    Estruturei e organizei a base de interface do produto com foco em consistência visual e escalabilidade. Padronizei componentes, variações e regras de uso para garantir previsibilidade nas entregas e alinhamento com o desenvolvimento.
+
+O objetivo foi reduzir retrabalho, manter coerência entre telas e elevar a qualidade da UI à medida que o produto evolui.
+      </p>
+
+      <div class="tagrow">
+        <span class="pill">Design System</span>
+        <span class="pill">Components</span>
+        <span class="pill">Guidelines</span>
+        <span class="pill">States</span>
+        <span class="pill">Handoff</span>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- 4) QUADRADOS + TEXTO AO LADO -->
+  <section class="section">
+    <div class="container">
+      <h2>Páginas do Design System</h2>
+      <p class="muted">
+        Aqui entram as telas/imagens do seu Figma. À esquerda você coloca a imagem, e à direita escreve a explicação.
+      </p>
+
+      <div class="rows">
+        <!-- ITEM 1 -->
+        <div class="row">
+          <div class="imgbox">
+            <!-- Troque por: <img src="ds-tokens.png" alt="Tokens"> -->
+            <img src="imagemselect.png" alt="select">
+          </div>
+          <div class="textcard">
+            <h3>01 — Seleção e Controle</h3>
+            <p>
+             Essa tela apresenta os componentes de seleção e controle do Design System, como radio buttons, switches e variações de tamanho e cor.
+
+Os radio buttons permitem a escolha única entre opções, como Plano Básico ou Pro, e também demonstram variações de tamanho (xs a xl) para diferentes contextos de uso.
+
+Os switches (toggles) representam ações de ativar ou desativar configurações, como notificações e modo silencioso. Eles aparecem em diferentes estados (ligado/desligado) e com variações semânticas de cor (primary, success, warning, error etc.), indicando diferentes contextos de uso.
+
+Também é possível ver exemplos aplicados dentro de formulários, com textos de apoio e mensagens informativas, reforçando clareza na interação.
+
+No geral, essa tela mostra como os componentes de seleção foram estruturados com variações de estado, cor e tamanho, garantindo consistência visual e previsibilidade na experiência do usuário.
+            </p>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="row">
+          <div class="imgbox">
+            <img src="imagemdsbutton.png" alt="Buttons">
+          </div>
+          <div class="textcard">
+            <h3>02 — Buttons</h3>
+            <p>
+             Estruturei o componente de botão no Design System com variações de cor, tamanho, formato, estado e estilo.
+<br>
+As cores definem o papel da ação (primary, success, error etc.), os tamanhos adaptam o botão à hierarquia da interface, e os formatos podem ser quadrado ou circular. Também inclui estados como loading e desabilitado, além de estilos como sólido, outline e ghost.
+<br>
+Essa organização garante consistência visual e facilita o handoff para desenvolvimento.
+            </p>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="row">
+          <div class="imgbox">
+            <img src="imagemforms.png" alt="Forms">
+          </div>
+          <div class="textcard">
+            <h3>03 — Forms</h3>
+            <p>
+              Essa tela mostra a aplicação do Design System em campos de formulário, com variações de cor, tamanho, estado e estilo.
+<br>
+As cores (neutral, primary, success, error etc.) representam diferentes contextos de uso. Também são exibidos estados como obrigatório, revisão pendente e erro de validação, demonstrando como o componente responde ao feedback do sistema.
+<br>
+Há variações de tamanho (xs a xl) e estilos como default e ghost, garantindo adaptação ao layout e consistência visual.
+<br>
+Essa estrutura assegura padronização, clareza nas mensagens de erro e escalabilidade do produto.
+            </p>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="row">
+          <div class="imgbox">
+            <img src="imagemtext.png" alt="Navigation">
+          </div>
+          <div class="textcard">
+            <h3>04 — Text</h3>
+            <p>
+            Essa tela apresenta variações de inputs e botões no estilo ghost, além de campos especializados.
+<br>
+No topo, aparecem as variações semânticas de cor (neutral, primary, secondary, accent, success, error etc.) aplicadas ao mesmo componente, mostrando como ele mantém consistência mesmo mudando o contexto.
+<br>
+Também são exibidos diferentes tamanhos (xs a xl), garantindo adaptação à hierarquia e densidade do layout.
+<br>
+Na parte inferior, vemos campos específicos como data (date), hora (time) e data e hora (datetime-local), além de inputs monetários (real e dólar), demonstrando padronização inclusive para formatos específicos de informação.
+<br>
+Em resumo, essa tela reforça a consistência do Design System ao aplicar variações de cor, tamanho e tipo de dado dentro da mesma estrutura visual.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="img-modal" id="imgModal" aria-hidden="true">
+    <span class="close-modal" id="closeModal" aria-label="Fechar">&times;</span>
+    <img class="modal-content" id="modalImg" alt="Imagem ampliada">
+  </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sophia Pires • Case Design System
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    // Abre modal ao clicar em qualquer imagem dentro de .imgbox
+    document.querySelectorAll(".imgbox img").forEach(img => {
+      img.style.cursor = "pointer";
+      img.addEventListener("click", function(){
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        modalImg.src = this.src;
+        modalImg.alt = this.alt || "Imagem ampliada";
+      });
+    });
+
+    // Fecha no X
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      modalImg.src = "";
+    });
+
+    // Fecha clicando fora da imagem
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal){
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      }
+    });
+
+    // Fecha no ESC
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape"){
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      }
+    });
+  </script>
+</body>
+</html>

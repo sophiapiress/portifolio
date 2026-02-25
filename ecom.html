@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <link rel="icon" type="image/png" href="pag.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Design System — Sophia Pires</title>
+  <meta name="description" content="Case Design System — Sophia Pires." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0620;
+      --bg2:#0f0830;
+      --stroke: rgba(255,255,255,.10);
+      --text:#f4f2ff;
+      --muted: rgba(244,242,255,.70);
+      --brand:#8b5cf6;
+      --brand2:#a78bfa;
+      --brand3:#c4b5fd;
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 24px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 20% 0%, rgba(139,92,246,.30), transparent 60%),
+        radial-gradient(900px 450px at 80% 10%, rgba(167,139,250,.22), transparent 55%),
+        radial-gradient(800px 500px at 60% 80%, rgba(196,181,253,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(var(--max), calc(100% - 44px)); margin:0 auto; }
+    .section{ padding: 64px 0; }
+    .section.tight{ padding: 44px 0; }
+
+    /* topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,6,32,.72);
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0; gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.15) 35%, transparent 55%),
+                  linear-gradient(135deg, rgba(139,92,246,1), rgba(167,139,250,1));
+      box-shadow: 0 10px 30px rgba(139,92,246,.35);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.20);
+    }
+    .logo span{ font-weight:900; }
+    .navcta{ display:flex; gap:10px; align-items:center; }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight:700;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      transition:.2s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .btn.primary{
+      border-color: rgba(139,92,246,.45);
+      background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(167,139,250,.95));
+      box-shadow: 0 18px 45px rgba(139,92,246,.25);
+    }
+
+    /* básicos */
+    h1{
+      margin:0;
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing:-1px;
+      line-height:1.08;
+    }
+    h2{
+      margin:0 0 10px;
+      font-size: 22px;
+      letter-spacing:-.4px;
+    }
+    .gradient{
+      background: linear-gradient(135deg, #fff, var(--brand3));
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color: transparent;
+    }
+    .muted{
+      color: var(--muted);
+      font-weight:600;
+      line-height:1.75;
+      font-size: 14.5px;
+      margin: 10px 0 0;
+    }
+
+    .tagrow{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .pill{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      font-weight:800;
+      font-size: 13px;
+    }
+
+    /* seção final: imagem + texto */
+    .rows{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .row:nth-child(even){
+      grid-template-columns: 1fr 360px;
+    }
+    .row:nth-child(even) .textcard{
+      order: -1;
+    }
+    .row:nth-child(even) .imgbox{
+      order: 1;
+    }
+
+    .imgbox{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.10), transparent 55%),
+        linear-gradient(135deg, rgba(139,92,246,.20), rgba(167,139,250,.08)),
+        rgba(255,255,255,.04);
+      overflow:hidden;
+      min-height: 220px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .imgbox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      cursor:pointer; /* clique para ampliar */
+    }
+
+    .textcard{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      padding: 16px;
+    }
+    .textcard h3{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:-.2px;
+    }
+    .textcard p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight:650;
+      line-height:1.7;
+      font-size: 13.5px;
+    }
+
+    footer{
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 26px 0;
+      color: var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width: 980px){
+      .row{ grid-template-columns: 1fr; }
+      .imgbox{ min-height: 240px; }
+    }
+
+    /* ===== MODAL IMAGEM ===== */
+    .img-modal{
+      display:none;
+      position:fixed;
+      z-index:999;
+      inset:0;
+      background:rgba(0,0,0,.85);
+      backdrop-filter: blur(6px);
+      justify-content:center;
+      align-items:center;
+      padding: 22px;
+    }
+    .img-modal.active{ display:flex; }
+
+    .modal-content{
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,.6);
+      animation: zoomIn .2s ease;
+    }
+
+    .close-modal{
+      position:absolute;
+      top: 18px;
+      right: 22px;
+      font-size: 42px;
+      font-weight: 800;
+      color:#fff;
+      cursor:pointer;
+      line-height:1;
+      user-select:none;
+    }
+
+    @keyframes zoomIn{
+      from{ transform:scale(.92); opacity:0; }
+      to{ transform:scale(1); opacity:1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="teste.html" aria-label="Voltar para o site">
+          <div class="logo"><span>S</span></div>
+          <div>Sophia<span style="color:var(--brand3)">Pires</span></div>
+        </a>
+
+        <div class="navcta">
+          <a class="btn" href="teste.html">Voltar</a>
+          <a class="btn primary" href="teste.html#contact">Falar comigo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1) RESUMO -->
+  <section class="section tight">
+    <div class="container">
+      <h1>Projeto <span class="gradient">E-commerce</span></h1>
+      <p class="muted">
+        Estruturei a experiência de e commerce com foco em clareza, conversão e consistência visual ao longo da jornada de compra. Organizei as principais etapas, como descoberta, carrinho e checkout, priorizando hierarquia de informação, previsibilidade de valores e fluidez na navegação.
+
+O objetivo foi reduzir fricção, aumentar a confiança durante o processo de compra e sustentar a evolução do produto com uma base escalável e coerente entre desktop e mobile. </p>
+
+      <div class="tagrow">
+  <span class="pill">E-commerce</span>
+  <span class="pill">Product Design</span>
+  <span class="pill">Conversion Optimization</span>
+  <span class="pill">Purchase Flow</span>
+  <span class="pill">Responsive Experience</span>
+</div>
+    </div>
+  </section>
+
+  <!-- 4) QUADRADOS + TEXTO -->
+  <section class="section">
+    <div class="container">
+      <h2>Páginas do Design System</h2>
+      <p class="muted">
+        Clique nas imagens para ampliar.
+      </p>
+
+      <div class="rows">
+        <div class="row">
+          <div class="imgbox">
+            <img src="home.png" alt="Seleção e Controle">
+          </div>
+          <div class="textcard">
+            <h3>01 — Home</h3>
+            <p>
+A home foi organizada com foco em hierarquia estratégica, priorizando campanhas e categorias relevantes no primeiro contato com o usuário.
+
+A estrutura foi adaptada para desktop e mobile, garantindo consistência visual e direcionamento claro para as principais jornadas de compra.            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="imgbox">
+            <img src="Busca.png" alt="Buttons">
+          </div>
+          <div class="textcard">
+            <h3>02 — Busca</h3>
+            <p>
+A funcionalidade de busca foi estruturada como um elemento estratégico da jornada de compra. Implementei sugestões dinâmicas em tempo real, combinando produtos e categorias para antecipar a intenção do usuário e facilitar a descoberta.
+
+No desktop, as sugestões foram organizadas em dropdown estruturado para leitura rápida. No mobile, priorizei foco no campo ativo e objetividade na exibição dos resultados, considerando limitações de tela e contexto de uso.            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="imgbox">
+            <img src="carrinho.png" alt="Forms">
+          </div>
+          <div class="textcard">
+            <h3>03 — Carrinho</h3>
+            <p>
+A tela de carrinho foi organizada com foco em clareza e previsibilidade. Estruturei as informações de produto, quantidade, aplicação de cupom e cálculo de frete de forma objetiva, garantindo transparência nos valores antes da etapa de pagamento.
+
+No mobile, simplifiquei a hierarquia visual e destaquei o CTA principal para manter continuidade no fluxo.            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="imgbox">
+            <img src="checkout.png" alt="Text e campos especiais">
+          </div>
+          <div class="textcard">
+            <h3>04 — Checkout</h3>
+            <p>
+O checkout foi estruturado em etapas progressivas, segmentando dados de entrega e pagamento para reduzir complexidade e facilitar o preenchimento.
+
+Mantive o resumo do pedido visível durante o processo, reforçando controle e segurança na finalização da compra.            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sophia Pires • Case E-commerce 
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="img-modal" id="imgModal" aria-hidden="true">
+    <span class="close-modal" id="closeModal" aria-label="Fechar">&times;</span>
+    <img class="modal-content" id="modalImg" alt="Imagem ampliada">
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    // Abre modal ao clicar em qualquer imagem dentro de .imgbox
+    document.querySelectorAll(".imgbox img").forEach(img => {
+      img.addEventListener("click", function(){
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        modalImg.src = this.src;
+        modalImg.alt = this.alt || "Imagem ampliada";
+      });
+    });
+
+    // Fecha no X
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      modalImg.src = "";
+    });
+
+    // Fecha clicando fora da imagem
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal){
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      }
+    });
+
+    // Fecha no ESC
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape"){
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      }
+    });
+  </script>
+</body>
+</html>
